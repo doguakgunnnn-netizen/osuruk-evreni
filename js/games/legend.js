@@ -141,7 +141,6 @@ Games.legend = {
             text: "KOŞUYORSUN!",
             choices: [
                 { label: "KUMARHANEYE GİT", next: "kumarhane" },
-                { label: "MAFYAYLA KAPIŞ", next: "yumrukSonu" },
                 { label: "EVE GİT", next: "hirsizlikSonu" }
             ]
         },
@@ -159,7 +158,8 @@ Games.legend = {
         kumarhane: {
             text: "KUMARHANEDE NE YAPACAKSIN?",
             choices: [
-                { label: "KUMAR OYNA", next: "sans" }
+                { label: "KUMAR OYNA", next: "sans" },
+                { label: "MAFYAYLA KAPIŞ", next: "yumrukSonu" }
             ]
         },
 
