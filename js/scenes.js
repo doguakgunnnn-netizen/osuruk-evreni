@@ -53,6 +53,7 @@ let steps=0;
 const veil=document.createElement("button");veil.className="veil";veil.hidden=true;document.body.append(veil);
 let timer;
 function cut(line,done){
+ if(window.admin&&window.skipCuts){clearInterval(timer);veil.hidden=true;done();return;}
  clearInterval(timer);veil.hidden=false;veil.className="veil";veil.textContent="";let i=0;
  timer=setInterval(()=>{veil.textContent=line.slice(0,++i);if(i<line.length)return;clearInterval(timer);
   setTimeout(()=>{done();veil.classList.add("out");setTimeout(()=>veil.hidden=true,450);},900);},35);

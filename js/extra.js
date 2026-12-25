@@ -38,3 +38,32 @@ tool("Son defteri",()=>{const l=read("sonlar",[]).map(x=>{const [g,n]=x.split(":
 tool("Osuruk panosu",()=>{const d=modal("Osuruk panosu",`<div class="pads">${["Minik","Klasik","Uzun","Küflü","Trompet","Efsane"].map(n=>`<button class="pad">${n}</button>`).join("")}</div>`);d.querySelectorAll(".pad").forEach((b,i)=>b.onclick=()=>{for(let k=0;k<=i;k+=2)setTimeout(()=>SFX.gas(),k*180);});});
 document.addEventListener("DOMContentLoaded",()=>setTimeout(()=>{let v=false;try{v=!!sessionStorage.getItem("admin");}catch(e){}setAdmin(v);decorate();}));
 })();
+(() => {
+const VERSION="v5.0",E=GameEngine;
+const el=(t,c,x="")=>{const e=document.createElement(t);e.className=c;e.textContent=x;return e;};
+document.body.append(el("span","version",VERSION));
+let trail=[];
+const go=E.goTo,start=E.start;
+E.goTo=function(id){trail.push(this.currentNode);go.call(this,id);};
+E.start=function(id){trail=[];start.call(this,id);};
+function scenes(){
+ const d=el("div","lock"),card=el("div","card wide");card.append(el("b","","Sahne atla"));
+ Object.entries(E.currentGame.nodes).forEach(([id,n],i)=>{const b=el("button","game-exit",`${i+1}. ${n.text}${n.ending?" (son)":""}`);b.onclick=()=>{d.remove();E.goTo(id);};card.append(b);});
+ const x=el("button","close","Kapat");x.onclick=()=>d.remove();card.append(x);d.append(card);document.body.append(d);
+}
+function tools(){
+ const stage=document.querySelector(".stage");if(!stage||stage.dataset.tools)return;stage.dataset.tools=1;
+ const row=el("div","admin-row");
+ const add=(t,fn)=>{const b=el("button","game-exit",t);b.onclick=()=>fn(b);row.append(b);};
+ if(window.admin){
+  add("⏭ Sahne atla",scenes);
+  add(window.skipCuts?"Kara ekran: kapalı":"Kara ekran: açık",b=>{window.skipCuts=!window.skipCuts;b.textContent=window.skipCuts?"Kara ekran: kapalı":"Kara ekran: açık";});
+  if(trail.length)add("↩ Geri al",()=>{const id=trail.pop();go.call(E,id);});
+ }
+ const end=stage.querySelector(".game-ending");
+ if(end){const text=`${E.currentGame.title} oyununda "${E.currentGame.nodes[E.currentNode].ending}" buldum! 💨 ${location.href}`;
+  add("Sonu paylaş",b=>{if(navigator.share)navigator.share({text}).catch(()=>{});else navigator.clipboard?.writeText(text).then(()=>b.textContent="Kopyalandı!",()=>b.textContent="Kopyalanamadı");});}
+ stage.querySelector(".bar").after(row);
+}
+new MutationObserver(tools).observe(document.getElementById("game-content"),{childList:true,subtree:true});
+})();
