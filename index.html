@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <meta name="theme-color" content="#e8e8e9">
+    <meta name="description" content="Küflü Osuruk, Creeped Out ve Osuruk serilerinin oynanabilir hikâye evreni.">
+
+    <title>Osuruk Evreni</title>
+
+    <link rel="icon" href="favicon.ico">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;800&family=Rubik+Wet+Paint&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/app.css">
+</head>
+
+<body>
+    <!-- Arka plan -->
+    <div class="background-scene lg-scene" id="bg" aria-hidden="true">
+        <i></i><i></i><i></i><i></i><i></i><i></i>
+    </div>
+
+    
+
+    <!-- Liquid Glass filtreleri -->
+    <svg class="glass-definitions" aria-hidden="true">
+        <filter
+            id="lg-bend"
+            x="0%"
+            y="0%"
+            width="100%"
+            height="100%"
+            filterUnits="objectBoundingBox"
+        >
+            <feTurbulence
+                type="fractalNoise"
+                baseFrequency="0.01 0.01"
+                numOctaves="1"
+                seed="5"
+                result="turbulence"
+            />
+
+            <feComponentTransfer in="turbulence" result="mapped">
+                <feFuncR type="gamma" amplitude="1" exponent="10" offset="0.5"/>
+                <feFuncG type="gamma" amplitude="0" exponent="1" offset="0"/>
+                <feFuncB type="gamma" amplitude="0" exponent="1" offset="0.5"/>
+            </feComponentTransfer>
+
+            <feGaussianBlur in="turbulence" stdDeviation="3" result="softMap"/>
+
+            <feSpecularLighting
+                in="softMap"
+                surfaceScale="5"
+                specularConstant="1"
+                specularExponent="100"
+                lighting-color="white"
+                result="specLight"
+            >
+                <fePointLight x="-200" y="-200" z="300"/>
+            </feSpecularLighting>
+
+            <feComposite
+                in="specLight"
+                operator="arithmetic"
+                k1="0"
+                k2="1"
+                k3="1"
+                k4="0"
+                result="litImage"
+            />
+
+            <feDisplacementMap
+                in="SourceGraphic"
+                in2="softMap"
+                scale="35"
+                xChannelSelector="R"
+                yChannelSelector="G"
+            />
+        </filter>
+
+        <filter
+            id="mini-liquid-lens"
+            x="-50%"
+            y="-50%"
+            width="200%"
+            height="200%"
+        >
+            <feGaussianBlur stdDeviation="1.5"/>
+        </filter>
+    </svg>
+
+    <!-- Tema seçici -->
+    <fieldset class="switcher" aria-label="Görünüm teması">
+        <legend class="switcher__legend">Tema seç</legend>
+
+        <label class="switcher__option" title="Açık tema">
+            <input
+                class="switcher__input"
+                type="radio"
+                name="theme"
+                value="light"
+                c-option="1"
+                checked
+            >
+            <svg class="switcher__icon" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <circle cx="12" cy="12" r="4" stroke="currentColor" stroke-width="1.7"/>
+                <path d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/>
+            </svg>
+        </label>
+
+        <label class="switcher__option" title="Koyu tema">
+            <input
+                class="switcher__input"
+                type="radio"
+                name="theme"
+                value="dark"
+                c-option="2"
+            >
+            <svg class="switcher__icon" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <path d="M20.2 15.1A8.5 8.5 0 0 1 8.9 3.8 8.5 8.5 0 1 0 20.2 15.1Z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/>
+            </svg>
+        </label>
+
+        <label class="switcher__option" title="Dim tema">
+            <input
+                class="switcher__input"
+                type="radio"
+                name="theme"
+                value="dim"
+                c-option="3"
+            >
+            <svg class="switcher__icon" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <circle cx="12" cy="12" r="3.5" stroke="currentColor" stroke-width="1.7"/>
+                <path d="M12 2v3m0 14v3M2 12h3m14 0h3M4.93 4.93l2.12 2.12m9.9 9.9 2.12 2.12m0-14.14-2.12 2.12m-9.9 9.9-2.12 2.12" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/>
+            </svg>
+        </label>
+    </fieldset>
+
+    <div id="app">
+        <header class="site-header">
+            <div class="header-content">
+                <p class="eyebrow">BİR HİKÂYE EVRENİ</p>
+                <h1>OSURUK EVRENİ</h1>
+                <p class="header-description">
+                    Bir seçim. Bir sonuç. Bir sürü kötü karar.
+                </p>
+            </div>
+        </header>
+
+        <!-- Görsel ayarları -->
+        
+
+        <main id="main-content">
+            <section id="game-menu">
+                <div class="section-heading">
+                    <div>
+                        <p class="eyebrow">HİKÂYENİ SEÇ</p>
+                        <h2>Oyunlar</h2>
+                    </div>
+                </div>
+
+                <div id="game-list"></div>
+            </section>
+
+            <section id="game-screen" hidden>
+                <div id="game-content"></div>
+            </section>
+        </main>
+
+        <footer class="site-footer">
+            <p>OSURUK EVRENİ</p>
+
+            <nav aria-label="Yasal bağlantılar">
+                <a href="privacy.html">Gizlilik Politikası</a>
+                <a href="terms.html">Kullanım Koşulları</a>
+            </nav>
+        </footer>
+    </div>
+
+    <!-- Oyun sistemi -->
+    <script src="js/engine.js"></script>
+    <script src="js/navigation.js"></script>
+
+    <!-- Oyunlar -->
+    <script src="js/games/kufluosuruk1.js"></script>
+    <script src="js/games/kufluosuruk2.js"></script>
+    <script src="js/games/kufluosuruk3son1.js"></script>
+    <script src="js/games/kufluosuruk3son2.js"></script>
+    <script src="js/games/kufluosuruk4.js"></script>
+    <script src="js/games/creepedout1.js"></script>
+    <script src="js/games/creepedout2.js"></script>
+    <script src="js/games/killer.js"></script>
+    <script src="js/games/legend.js"></script>
+
+    <!-- Menü -->
+    <script src="js/app.js"></script>
+    <script src="js/scenes.js"></script>
+    <script src="js/atmos.js"></script>
+    <script src="js/extra.js"></script>
+
+    <!-- Liquid Glass etkileşimleri -->
+</body>
+</html>
