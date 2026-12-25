@@ -87,3 +87,7 @@ html .game-card:hover{box-shadow:0 28px 50px #000b,inset 0 1px 0 #fff8}
 .sheet{padding:0}.sheet iframe{height:100%}
 .sheet button.game-exit{position:absolute;top:max(14px,env(safe-area-inset-top));right:18px;background:#ffffff22;color:#fff;border:1px solid #fff5;backdrop-filter:blur(10px)}
 body>.site-header{padding:20px 90px 14px 16px}body>.site-header h1{margin-bottom:6px;font-size:clamp(1.5rem,6vw,2.8rem)}.policy h2:first-of-type{margin-top:14px}
+
+.version{position:fixed;right:70px;bottom:max(14px,env(safe-area-inset-bottom));z-index:9000;font-size:.75rem;opacity:.7;color:#fff;text-shadow:0 1px 3px #000;pointer-events:none}
+.admin-row{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin-top:8px}.admin-row .game-exit{font-size:.8rem;padding:6px 14px}
+.lock .card.wide .game-exit{border-radius:14px;text-align:left}
